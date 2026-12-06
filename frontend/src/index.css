@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* Design tokens: a stockroom palette. Concrete floor, label-paper panels,
+   charcoal ink, and hazard-tape yellow used only where attention is needed. */
+@theme {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Barlow Condensed", "Barlow", ui-sans-serif, sans-serif;
+  --color-floor: #e4e6e3;
+  --color-paper: #fbfbf9;
+  --color-charcoal: #23272b;
+  --color-steel: #5e6a72;
+  --color-hazard: #f2c100;
+  --color-brick: #c23b22;
+  --color-moss: #3c7a56;
+  --color-rule: #c9cdcb;
+}
+
+body {
+  background-color: #16181a;
+  background-image:
+    linear-gradient(rgba(22, 24, 26, 0.73), rgba(22, 24, 26, 0.90)),
+    url('/images/warehouse-banner.png');
+    
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* body {
+  background-color: #e4e6e3;
+
+  background-image:
+    linear-gradient(
+      rgba(228, 230, 227, 0.70),
+      rgba(228, 230, 227, 0.78)
+    ),
+    url("/images/warehouse-banner.png");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+} */
+
+:focus-visible {
+  outline: 2px solid var(--color-hazard);
+  outline-offset: 2px;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.hazard-stripe {
+  height: 8px;
+  background: repeating-linear-gradient(-45deg, #f2c100 0 10px, #23272b 10px 20px);
+}
+
+/* ---- Dark Mode Overrides ---- */
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-floor: #121518;
+  --color-paper: #1b2026;
+  --color-steel: #9aa5b1;
+  --color-rule: #2e353e;
+  --color-moss: #4ea874;
+  --color-brick: #e0523c;
+}
+
+[data-theme="dark"] body {
+  background-color: #121518;
+  color: #e8ecef;
+}
+
+[data-theme="dark"] header.bg-charcoal {
+  background-color: #0b0d10;
+  border-bottom: 1px solid #2e353e;
+}
+
+[data-theme="dark"] .text-charcoal {
+  color: #e8ecef;
+}
+
+[data-theme="dark"] .bg-white {
+  background-color: #161a1f;
+  color: #e8ecef;
+}
+
+[data-theme="dark"] .border-charcoal {
+  border-color: #46505c;
+}
+
+[data-theme="dark"] .border-charcoal\/40 {
+  border-color: rgba(154, 165, 177, 0.35);
+}
+
+/* Recharts adjustments for dark mode */
+[data-theme="dark"] .recharts-cartesian-axis-tick-value tspan {
+  fill: #9aa5b1;
+}
+[data-theme="dark"] .recharts-cartesian-grid line {
+  stroke: #2e353e;
+}
+[data-theme="dark"] .recharts-bar-rectangle path {
+  fill: #f2c100;
+}
+[data-theme="dark"] .recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #121518 !important;
+  border-color: #46505c !important;
+  color: #e8ecef !important;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-sm border px-3.5 py-2 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply border-charcoal bg-hazard text-charcoal hover:bg-[#ffd21f];
+  }
+  .btn-dark {
+    @apply border-charcoal bg-charcoal text-white hover:bg-[#3a4046];
+  }
+  .btn-outline {
+    @apply border-charcoal/30 bg-paper text-charcoal hover:border-charcoal;
+  }
+  .btn-danger {
+    @apply border-brick bg-brick text-white hover:opacity-90;
+  }
+  .btn-sm {
+    @apply px-2.5 py-1 text-xs;
+  }
+  .field {
+    @apply w-full rounded-sm border border-rule bg-white px-3 py-2 text-sm outline-none focus:border-charcoal focus:ring-2 focus:ring-hazard;
+  }
+  .field-error {
+    @apply border-brick;
+  }
+}
+
+[data-theme="dark"] .btn-primary {
+  background-color: #f2c100;
+  border-color: #f2c100;
+  color: #181b1e;
+}
+[data-theme="dark"] .btn-dark {
+  background-color: #2b323b;
+  border-color: #46505c;
+  color: #f1f5f9;
+}
+[data-theme="dark"] .btn-dark:hover {
+  background-color: #363f4a;
+}
+[data-theme="dark"] .btn-outline {
+  background-color: #1b2026;
+  border-color: #3a424d;
+  color: #e8ecef;
+}
+[data-theme="dark"] .btn-outline:hover {
+  border-color: #9aa5b1;
+}
+[data-theme="dark"] .field {
+  background-color: #121518;
+  border-color: #363e48;
+  color: #e8ecef;
+}
+
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  [data-theme="dark"] {
+    color-scheme: light;
+    --color-floor: #ffffff;
+    --color-paper: #ffffff;
+    --color-steel: #5e6a72;
+    --color-rule: #c9cdcb;
+    --color-brick: #c23b22;
+    --color-moss: #3c7a56;
+  }
+  body,
+  [data-theme="dark"] body,
+  [data-theme="dark"] .bg-paper,
+  [data-theme="dark"] .bg-white {
+    background: #ffffff !important;
+    color: #23272b !important;
+  }
+  [data-theme="dark"] .text-charcoal {
+    color: #23272b !important;
+  }
+  [data-theme="dark"] .border-charcoal {
+    border-color: #23272b !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
