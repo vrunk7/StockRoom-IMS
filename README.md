@@ -1,28 +1,62 @@
-Save this as `README.md` in your root project folder (alongside `backend/` and `frontend/`):
 
-```markdown
-# Stockroom — Inventory Management System (MERN Stack)
+# Stockroom — Inventory Management System
 
-**Stockroom** is a full-stack Inventory Management System built with **MongoDB, Express.js, React.js, and Node.js** for the Web Technology Lab Mini Project (Experiments 9 & 10). It provides real-time stock tracking, automated low-stock alerts, category analytics, and modular support for supplier management and stock movement logging.
+Stockroom is a full-stack Inventory Management System developed using the MERN stack as part of the Web Technology Lab Mini Project (Experiments 9 & 10).
+
+It helps manage products, monitor stock levels, maintain supplier information, and track inventory movements. The dashboard provides stock statistics, category-wise analytics, and a reorder queue to identify products that need restocking.
 
 ---
 
 ## Features
 
-- **Analytics Dashboard:** Live KPI cards (Total Products, Inventory Value, Low Stock, Out of Stock), interactive Recharts bar chart (Units vs. Value toggle), and a prioritized **Reorder Queue** with `+10` quick restock.
-- **Inventory Catalog CRUD:** Create, read, update, and delete products with client- and server-side validation (unique SKU enforcement, whole-number quantities, non-negative prices).
-- **Quick Stock Controls:** Inline `+1` / `-1` stock stepper, multi-column sorting, live search by name/SKU, and category/status filtering.
-- **Export & Print Ready:** One-click CSV export for inventory and reorder lists, plus a print-optimized Restock Sheet (`@media print` forces light mode on paper).
-- **Light & Dark Mode:** Theme toggle persisted in `localStorage` using CSS custom properties.
-- **Modular Team Architecture:** Vertical feature-slice structure with clean plug-in points in `server.js` and `App.jsx` for Suppliers (`/api/suppliers`) and Stock Movements (`/api/movements`).
+### Dashboard
+- View total products and overall inventory value.
+- Monitor low-stock and out-of-stock items.
+- Visualize category-wise stock using interactive Recharts charts.
+- View products that need restocking through the reorder queue.
+- Export and print the reorder list.
+
+### Inventory Management
+- Add, view, update, and delete products.
+- Maintain product name, SKU, category, price, quantity, and reorder level.
+- Search products by name or SKU.
+- Filter products by category and stock status.
+- Sort inventory using different columns.
+- Adjust stock using inline +1 and -1 buttons.
+- Export inventory data as CSV.
+
+### Suppliers
+- Maintain supplier information.
+- Manage supplier-related inventory details.
+
+### Stock Movements
+- Track stock-in and stock-out operations.
+- Maintain records of inventory changes.
+
+### Additional Features
+- Light and dark mode.
+- Responsive user interface.
+- Product form validation.
+- Warehouse-themed dashboard design.
+- Print-friendly restock sheet.
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React 18 (Vite), React Router v6, Axios, Tailwind CSS v4, Recharts, Lucide React
-- **Backend:** Node.js, Express.js, CORS, Dotenv
-- **Database:** MongoDB Atlas with Mongoose ODM (Schemas, Virtuals, Aggregation Pipelines)
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend UI |
+| Vite | Frontend development server |
+| React Router | Page navigation |
+| Axios | API communication |
+| Tailwind CSS v4 | Styling |
+| Recharts | Inventory charts |
+| Lucide React | Icons |
+| Node.js | Backend runtime |
+| Express.js | REST API |
+| MongoDB Atlas | Database |
+| Mongoose | MongoDB object modeling |
 
 ---
 
@@ -32,104 +66,180 @@ Save this as `README.md` in your root project folder (alongside `backend/` and `
 inventory-mern/
 ├── backend/
 │   ├── config/
-│   │   └── db.js               # MongoDB Atlas connection
+│   │   └── db.js
 │   ├── models/
-│   │   └── Product.js          # Mongoose Product schema + virtual status
+│   │   └── Product.js
 │   ├── routes/
-│   │   └── productRoutes.js    # REST CRUD + /stats aggregation endpoint
-│   ├── .env.example            # Environment variable template
+│   │   └── productRoutes.js
+│   ├── .env
+│   ├── .env.example
 │   ├── package.json
-│   ├── seed.js                 # Populates 10 sample products
-│   └── server.js               # Express entry point & middleware
+│   ├── seed.js
+│   └── server.js
+│
 ├── frontend/
-│   ├── public/images/          # Warehouse banner & empty-state illustrations
+│   ├── public/
+│   │   └── images/
 │   ├── src/
-│   │   ├── components/         # StatCard, StatusBadge, ProductTable, ProductFormModal, Toast
+│   │   ├── components/
 │   │   ├── pages/
-│   │   │   ├── Dashboard/      # DashboardPage.jsx
-│   │   │   └── Inventory/      # InventoryPage.jsx
-│   │   ├── services/api.js     # Shared Axios instance (/api proxy)
-│   │   ├── utils/              # stock.js, csv.js
-│   │   ├── App.jsx             # Navbar, theme toggle & routes
-│   │   └── index.css           # Stockroom theme tokens, dark mode & print CSS
+│   │   │   ├── Dashboard/
+│   │   │   └── Inventory/
+│   │   ├── services/
+│   │   ├── utils/
+│   │   ├── App.jsx
+│   │   └── index.css
 │   ├── package.json
-│   └── vite.config.js          # Vite dev proxy (/api -> http://localhost:5000)
+│   └── vite.config.js
+│
+├── .gitignore
 └── README.md
-
 ```
 
 ---
 
 ## Prerequisites
 
-* **Node.js** v18+ and **npm** v9+
-* **MongoDB Atlas** cluster (or local MongoDB instance)
+Before running the project, make sure you have:
+
+- Node.js installed
+- npm installed
+- MongoDB Atlas account or a local MongoDB instance
+- Git
 
 ---
 
-## Installation & Running Locally
+## Installation and Setup
 
-### 1. Configure Backend Environment
+### 1. Clone the Repository
 
-Inside `backend/`, create a `.env` file (copy from `.env.example`) and add your MongoDB URI:
+```bash
+git clone <your-repository-url>
+cd inventory-mern
+```
+
+### 2. Configure MongoDB
+
+Create a `.env` file inside the `backend/` folder.
 
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster>.mongodb.net/inventory_db?retryWrites=true&w=majority
-
+MONGO_URI=your_mongodb_connection_string
 ```
 
-> **Note:** Ensure your IP address (`0.0.0.0/0` for development) is allowlisted under **Network Access** in MongoDB Atlas.
+Replace the connection string with your MongoDB Atlas URI.
 
-### 2. Install & Start the Backend
+Make sure your IP address is allowed under MongoDB Atlas Network Access.
+
+### 3. Install Backend Dependencies
 
 ```bash
 cd backend
 npm install
-npm run seed    # Optional: inserts 10 sample products into MongoDB
-npm run dev     # Starts Express API on http://localhost:5000
-
 ```
 
-### 3. Install & Start the Frontend
+### 4. Start the Backend
 
-Open a second terminal:
+```bash
+npm run dev
+```
+
+The backend runs at:
+
+http://localhost:5000
+
+### 5. Install Frontend Dependencies
+
+Open another terminal from the project root:
 
 ```bash
 cd frontend
 npm install
-npm run dev     # Starts Vite React app on http://localhost:5173
-
 ```
 
-Open **http://localhost:5173** in your browser.
+### 6. Start the Frontend
+
+```bash
+npm run dev
+```
+
+Open the local URL provided by Vite, usually:
+
+http://localhost:5173
+
+---
+
+## Database Setup
+
+The project uses MongoDB Atlas to store inventory data.
+
+A seed script is provided to insert sample products into the database.
+
+To populate the database, run:
+
+```bash
+cd backend
+npm run seed
+```
+
+This inserts 10 sample products for testing and demonstration.
 
 ---
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
-| --- | --- | --- |
-| `GET` | `/api/health` | API server health check |
-| `GET` | `/api/products` | Fetch all products (sorted newest first) |
-| `GET` | `/api/products/stats` | Aggregated KPIs, category totals, and reorder queue |
-| `GET` | `/api/products/:id` | Fetch a single product by ID |
-| `POST` | `/api/products` | Create a new product |
-| `PUT` | `/api/products/:id` | Update product details or adjust stock quantity |
-| `DELETE` | `/api/products/:id` | Delete a product |
-| `ALL` | `/api/suppliers` | Supplier directory & quick restock (Module 2) |
-| `ALL` | `/api/movements` | Stock-In / Stock-Out audit log (Module 3) |
+|---|---|---|
+| GET | `/api/health` | Check backend status |
+| GET | `/api/products` | Fetch all products |
+| GET | `/api/products/:id` | Fetch a product by ID |
+| POST | `/api/products` | Add a new product |
+| PUT | `/api/products/:id` | Update product details or stock |
+| DELETE | `/api/products/:id` | Delete a product |
+| GET | `/api/products/stats` | Fetch inventory statistics |
 
 ---
 
-## Team Contributions
+## Validation
 
-| Member | Module | Files Owned |
-| --- | --- | --- |
-| **Varun K** | Core Shell, Inventory CRUD & Analytics Dashboard | `server.js`, `Product.js`, `productRoutes.js`, `DashboardPage.jsx`, `InventoryPage.jsx`, shared components |
-| **---** | Suppliers Directory & Quick Restock | `Supplier.js`, `supplierRoutes.js`, `SuppliersPage.jsx` |
-| **---** | Stock-In / Stock-Out Audit Log | `Movement.js`, `movementRoutes.js`, `MovementsPage.jsx` |
+- SKU must be unique.
+- Stock quantity must be a non-negative whole number.
+- Product price must be non-negative.
+- Invalid product data is rejected by the backend.
+- Forms provide validation before submitting data.
 
-```
+---
 
-```
+## Team Development
+
+The project was divided into separate feature modules so that team members could work on different parts of the application.
+
+The main modules include:
+
+- Product and inventory management
+- Supplier management
+- Stock movement tracking
+
+This modular structure helped keep the code organized and made integration easier.
+
+---
+
+## Future Improvements
+
+- User authentication and role-based access.
+- Barcode scanning for products.
+- Automatic low-stock notifications.
+- Supplier purchase order management.
+- Detailed inventory reports.
+
+---
+
+## Contributors
+
+Developed as a team project for the Web Technology Lab.
+
+---
+
+## License
+
+This project was developed for academic purposes.
